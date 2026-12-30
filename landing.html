@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEAK//MONITOR — мониторинг утечек</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <div class="hero">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <header class="hero-top">
+      <div class="brand">LEAK<span>//</span>MONITOR</div>
+      <a class="btn ghost" href="index.html">Открыть демо</a>
+    </header>
+
+    <main class="hero-main">
+      <div class="radar-wrap">
+        <!-- SVG-радар -->
+        <svg class="radar" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="rg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00ff9c" stop-opacity="0.18"/>
+              <stop offset="70%" stop-color="#00ff9c" stop-opacity="0.04"/>
+              <stop offset="100%" stop-color="#00ff9c" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#00ff9c" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#00ff9c" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="180" fill="url(#rg)" stroke="#0e3a28" stroke-width="1"/>
+          <circle cx="200" cy="200" r="130" fill="none" stroke="#0e3a28" stroke-width="1"/>
+          <circle cx="200" cy="200" r="80" fill="none" stroke="#0e3a28" stroke-width="1"/>
+          <circle cx="200" cy="200" r="30" fill="none" stroke="#0e3a28" stroke-width="1"/>
+          <g class="sweep-group">
+            <path d="M200 200 L200 20 A180 180 0 0 1 356 110 Z" fill="url(#sweep)"/>
+          </g>
+          <!-- точки-находки -->
+          <circle class="dot" cx="270" cy="140" r="4" fill="#00ff9c"/>
+          <circle class="dot d2" cx="140" cy="250" r="4" fill="#ffc857"/>
+          <circle class="dot d3" cx="300" cy="260" r="4" fill="#ff5c7a"/>
+          <circle class="dot d4" cx="120" cy="120" r="4" fill="#00ff9c"/>
+        </svg>
+        <div class="radar-stats">
+  <span class="radar-count" id="radarCount">0</span>
+  <span class="radar-count-label">найдено утечек</span>
+</div>
+<div class="radar-status" id="radarStatus">сканирование домена college.ru…</div>
+</div>
+
+      <h1 class="hero-title">LEAK<span>//</span>MONITOR</h1>
+      <p class="hero-sub">Мониторинг утечек данных организации: что утекло, куда смотреть и что делать.</p>
+
+      <div class="hero-cards">
+        <a class="card c-red" href="index.html">
+          <div class="card-kicker">Для организации</div>
+          <div class="card-title">Проверить домен</div>
+          <div class="card-text">Посмотреть, какие email и типы данных уже в утечках.</div>
+          <div class="card-cta">Открыть демо →</div>
+        </a>
+        <a class="card c-dark" href="index.html">
+          <div class="card-kicker">Для специалиста</div>
+          <div class="card-title">Дашборд мониторинга</div>
+          <div class="card-text">Таблица, фильтры, рекомендации и экспорт отчёта.</div>
+          <div class="card-cta">Перейти к дашборду →</div>
+        </a>
+      </div>
+    </main>
+
+    <footer class="hero-foot">
+      <span>Демо. Данные вымышлены. Реального сбора нет.</span>
+      <span>LEAK//MONITOR v1</span>
+    </footer>
+  </div>
+
+  <script src="landing.js"></script>
+</body>
+</html>

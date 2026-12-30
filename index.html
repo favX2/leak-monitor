@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEAK//MONITOR — демо</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="login" class="login-wrap">
+    <form class="login-card" id="loginForm">
+      <div class="brand">LEAK<span>//</span>MONITOR</div>
+      <p class="muted">Демо-панель мониторинга утечек. Данные вымышлены.</p>
+      <label>Логин<input id="u" value="admin" autocomplete="off"></label>
+      <label>Пароль<input id="p" type="password" value="admin" autocomplete="off"></label>
+      <button type="submit">Войти</button>
+      <div class="hint">любые логин/пароль</div>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="top">
+      <div class="brand">LEAK<span>//</span>MONITOR</div>
+      <div class="top-right">
+        <button id="btnDomain" class="ghost">Проверить домен</button>
+        <span class="pill live" id="livePill">● LIVE</span>
+<button id="btnPause" class="ghost">Пауза</button>
+<button id="btnExport" class="ghost">Скачать отчёт</button>
+<button id="btnLogout" class="ghost">Выйти</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stats">
+        <div class="stat"><div class="stat-label">Проверено email</div><div class="stat-value" id="sChecked">0</div></div>
+        <div class="stat"><div class="stat-label">Найдено утечек</div><div class="stat-value" id="sLeaks">0</div></div>
+        <div class="stat"><div class="stat-label">Критичных (пароли/куки)</div><div class="stat-value" id="sCritical">0</div></div>
+        <div class="stat"><div class="stat-label">Домены под наблюдением</div><div class="stat-value" id="sDomains">0</div></div>
+        <div class="stat"><div class="stat-label">Обновлено</div><div class="stat-value" id="sUpdated">—</div></div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Найденные утечки</h2>
+            <div class="filters">
+              <input id="q" placeholder="поиск по email / домену">
+              <select id="typeFilter">
+  <option value="">все типы</option>
+  <option value="пароль">пароль</option>
+  <option value="куки">куки</option>
+  <option value="токен">токен</option>
+  <option value="карта">карта</option>
+</select>
+<select id="statusFilter">
+  <option value="">все статусы</option>
+  <option value="подтверждено">подтверждено</option>
+  <option value="требует проверки">требует проверки</option>
+</select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+  <tr>
+    <th data-sort="date">Дата</th>
+    <th data-sort="email">Email</th>
+    <th data-sort="domain">Домен</th>
+    <th data-sort="type">Тип данных</th>
+    <th data-sort="source">Источник</th>
+    <th data-sort="status">Статус</th>
+  </tr>
+</thead>
+              <tbody id="leakRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel side">
+          <div class="panel-head"><h2>Активность утечек</h2></div>
+          <canvas id="chart" width="360" height="160"></canvas>
+          <div class="legend"><span class="dot g"></span>утечек/день</div>
+
+          <div class="panel-head" style="margin-top:18px"><h2>Рекомендации</h2></div>
+          <ul id="recommendations" class="top-list"></ul>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <div id="toast" class="toast"></div>
+</body>
+</html>
